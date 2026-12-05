@@ -12,7 +12,6 @@ name: "Aula 6 · Agent gate"
 
 on:
   pull_request:
-    paths: ["agente/**", ".github/workflows/agent-gate.yml"]
     types: [opened, synchronize, reopened, labeled]
   workflow_dispatch:
     inputs:
