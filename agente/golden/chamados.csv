@@ -35,3 +35,39 @@ chamado,categoria,documento,trecho
 "Paguei no cartão e o estorno ainda não apareceu na fatura",devolucao_ressarcimento,devolucao_ressarcimento.md,duas faturas
 "A etiqueta de devolução vale até quando?",devolucao_ressarcimento,devolucao_ressarcimento.md,válida por 10 dias
 "Preciso justificar o motivo para devolver uma compra feita no site?",devolucao_ressarcimento,devolucao_ressarcimento.md,sem necessidade de justificativa
+"moro em recife e paguei o expresso, chega quando??",entrega,entrega.md,2 dias úteis
+"fiz o pix hoje de manhã, o prazo já tá correndo?",entrega,entrega.md,confirmação do pagamento
+cadê o código pra eu acompanhar minha encomenda? despacharam e nada,entrega,entrega.md,24 horas
+"faz 10 dias que o pacote tá parado em curitiba, sumiu?",entrega,entrega.md,extravio
+"atrasou mais de uma semana mas ainda quero o produto, ganho alguma coisa?",entrega,entrega.md,cupom de R$ 30
+"era presente de aniversário e não chegou, passou 8 dias úteis. quero meu dinheiro",entrega,entrega.md,reembolso integral
+"comprei uma tv e veio com a tela trincada, quero outra igual",divergente_defeito,divergente_defeito.md,troca pelo mesmo produto
+"minha máquina de lavar parou com um mês, ainda dá tempo de reclamar?",divergente_defeito,divergente_defeito.md,90 dias
+"veio um modelo diferente do anúncio, até quando posso avisar vocês?",divergente_defeito,divergente_defeito.md,7 dias corridos
+"o liquidificador faz um barulho estranho e não gira, tirar foto não mostra nada",divergente_defeito,divergente_defeito.md,vídeo curto
+"mandaram a capinha do celular errado, vou ter que pagar pra devolver?",divergente_defeito,divergente_defeito.md,coleta do produto é gratuita
+"a mesa chegou riscada mas dá pra usar, vocês dão um desconto?",divergente_defeito,divergente_defeito.md,abatimento proporcional
+"o cara da loja pediu pra eu fechar pelo zap e pagar por fora, é normal isso?",fraude_vendedor,fraude_vendedor.md,pagamento fora da plataforma
+"chegou só a caixa sem nada dentro, e agora?",fraude_vendedor,fraude_vendedor.md,valor é bloqueado
+"comprei ontem e hoje o anúncio já não existe, o vendedor não responde",fraude_vendedor,fraude_vendedor.md,suspeita de fraude
+"se for golpe e eu paguei pelo site, em quanto tempo volta meu dinheiro?",fraude_vendedor,fraude_vendedor.md,5 dias úteis
+o vendedor já recebeu meu pagamento mesmo sem eu ter recebido nada?,fraude_vendedor,fraude_vendedor.md,retidos até a confirmação de entrega
+"mandei ted direto pro vendedor e tomei golpe, vocês devolvem?",fraude_vendedor,fraude_vendedor.md,não reembolsa pagamentos feitos fora da plataforma
+"essa camisa de time é claramente falsa, até quando posso denunciar?",falsificado,falsificado.md,30 dias
+"quero denunciar um carregador pirata, que fotos preciso mandar?",falsificado,falsificado.md,número de série
+"mandei a denúncia do tênis fake, quando sai a resposta?",falsificado,falsificado.md,10 dias úteis
+"vão querer analisar meu perfume falso, eu que pago o envio?",falsificado,falsificado.md,frete pago pela Quantum
+"confirmaram que o relógio é falsificado, e o vendedor continua anunciando?",falsificado,falsificado.md,anúncio é removido
+"o óculos de marca que comprei é réplica, tenho que mandar de volta pro vendedor?",falsificado,falsificado.md,não precisa ser devolvido
+tem um anúncio vendendo pistola aqui no site!!,artigo_proibido,artigo_proibido.md,armas e munições
+"estão vendendo um mico de estimação na plataforma, isso é permitido?",artigo_proibido,artigo_proibido.md,animais silvestres
+"achei um perfil vendendo remédio tarja preta, como aviso vocês?",artigo_proibido,artigo_proibido.md,Denunciar
+"denunciei um anúncio proibido ontem e ele continua no ar, quanto demora?",artigo_proibido,artigo_proibido.md,48 horas
+posso anunciar pendrive cheio de filmes que eu baixei?,artigo_proibido,artigo_proibido.md,direitos autorais
+"comprei um creme sem registro na anvisa, posso usar?",artigo_proibido,artigo_proibido.md,não deve usar o produto
+"não curti a cor depois que chegou, quantos dias tenho pra devolver?",devolucao_ressarcimento,devolucao_ressarcimento.md,7 dias corridos
+"quero devolver mas joguei a caixa fora, tem problema?",devolucao_ressarcimento,devolucao_ressarcimento.md,embalagem original
+pra devolver eu pago o correio?,devolucao_ressarcimento,devolucao_ressarcimento.md,etiqueta de postagem gratuita
+onde eu clico pra pedir a devolução?,devolucao_ressarcimento,devolucao_ressarcimento.md,Meus pedidos
+"já postei o produto de volta, o dinheiro volta como?",devolucao_ressarcimento,devolucao_ressarcimento.md,mesma forma de pagamento
+"o estorno no cartão tá demorando, é normal não vir nessa fatura?",devolucao_ressarcimento,devolucao_ressarcimento.md,duas faturas

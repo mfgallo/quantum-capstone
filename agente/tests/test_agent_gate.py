@@ -22,17 +22,21 @@ def test_categoria_piora_mesmo_com_media_melhor():
 
 
 def test_dois_casos_a_menos_e_ruido():
-    """Cair 2 de 6 casos (≈33 p.p.) é ruído do LLM: dentro da tolerância e acima do piso."""
-    baseline = {"entrega": categoria(0.83, 0.83, 0.83)}
-    candidato = {"entrega": categoria(0.5, 0.5, 0.5)}
+    """Cair 2 de 12 casos (cerca de 17 pontos) pode ser variação do LLM."""
+    baseline = {"entrega": categoria(1.0, 1.0, 1.0)}
+    candidato = {"entrega": categoria(0.833, 0.833, 0.833)}
     assert agent_gate.avaliar(candidato, baseline, LIMITES) == []
 
 
 def test_tres_casos_a_menos_e_regressao():
-    baseline = {"entrega": categoria(0.83, 0.83, 0.83)}
-    candidato = {"entrega": categoria(0.33, 0.33, 0.33)}
+    baseline = {"entrega": categoria(1.0, 1.0, 1.0)}
+    candidato = {"entrega": categoria(0.75, 0.75, 0.75)}
     motivos = agent_gate.avaliar(candidato, baseline, LIMITES)
     assert any("regrediu" in m for m in motivos)
+
+
+def test_abaixo_do_piso_reprova():
+    motivos = agent_gate.avaliar({"entrega": categoria(0.667, 1.0, 1.0)}, {}, LIMITES)
     assert any("abaixo do piso" in m for m in motivos)
 
 
