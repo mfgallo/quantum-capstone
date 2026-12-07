@@ -1,0 +1,81 @@
+name: "Quantum - Deploy"
+
+on:                                   # QUANDO: depois do merge na main, ou manualmente
+  push:
+    branches: [main]
+    paths: ["agente/**", ".github/workflows/deploy.yml"]
+  workflow_dispatch:
+
+concurrency: deploy-quantum           # um deploy por vez
+
+jobs:
+  gate:                               # 1) aplica a prova de novo, agora na main
+    uses: ./.github/workflows/agent-gate.yml
+    secrets: inherit
+
+  staging:                            # 2) só roda se o gate passar
+    name: "Publicar no staging"
+    needs: gate
+    runs-on: ubuntu-latest
+    environment:
+      name: staging
+      url: https://${{ vars.AZURE_WEBAPP_NAME_STAGING }}.azurewebsites.net
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Montar o pacote (só o que roda no site)
+        run: |
+          mkdir pacote
+          cp -r agente/*.py agente/requirements.txt agente/prompts agente/politicas pacote/
+
+      - name: Enviar para o Azure
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ vars.AZURE_WEBAPP_NAME_STAGING }}
+          publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE_STAGING }}
+          package: pacote
+
+      - name: Smoke test (o site responde de verdade?)
+        env:
+          URL: https://${{ vars.AZURE_WEBAPP_NAME_STAGING }}.azurewebsites.net
+        run: |
+          # a página padrão do Azure também responde 200: por isso confere o conteúdo
+          for i in $(seq 1 30); do
+            curl -s "$URL/" | jq -e '.status == "ok"' && break
+            sleep 10
+          done
+          curl -sf -X POST "$URL/chamado" -H 'content-type: application/json' -d '{"texto": "Meu pedido esta atrasado ha 6 dias uteis"}' | tee resposta.json
+          jq -e '.categoria == "entrega" and (.resposta | length > 0)' resposta.json
+
+  producao:                           # 3) só depois do staging E da sua aprovação
+    name: "Publicar em producao"
+    needs: staging
+    runs-on: ubuntu-latest
+    environment:
+      name: producao                  # este ambiente exige aprovação: a esteira pausa aqui
+      url: https://${{ vars.AZURE_WEBAPP_NAME_PROD }}.azurewebsites.net
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Montar o pacote
+        run: |
+          mkdir pacote
+          cp -r agente/*.py agente/requirements.txt agente/prompts agente/politicas pacote/
+
+      - name: Enviar para o Azure
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ vars.AZURE_WEBAPP_NAME_PROD }}
+          publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE_PROD }}
+          package: pacote
+
+      - name: Smoke test
+        env:
+          URL: https://${{ vars.AZURE_WEBAPP_NAME_PROD }}.azurewebsites.net
+        run: |
+          for i in $(seq 1 30); do
+            curl -s "$URL/" | jq -e '.status == "ok"' && break
+            sleep 10
+          done
+          curl -sf -X POST "$URL/chamado" -H 'content-type: application/json' -d '{"texto": "Meu pedido esta atrasado ha 6 dias uteis"}' | tee resposta.json
+          jq -e '.categoria == "entrega" and (.resposta | length > 0)' resposta.json
