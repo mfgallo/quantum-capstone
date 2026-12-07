@@ -1,0 +1,68 @@
+# Mudar este arquivo = mudar o ambiente. Só por Pull Request.
+ambiente: staging
+feature_flags:
+  multiagente_ativado: true
+  encaminhar_fraude_para_humano: true
+subagentes:
+  roteador:
+    modelo: gpt-4.1-mini
+    prompt:
+      arquivo: agente/prompts/roteador.txt
+      versao: v1
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 30
+  entrega:
+    modelo: gpt-4.1-mini
+    prompt:
+      arquivo: agente/prompts/especialista.txt
+      versao: v1
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 160
+    politica: agente/politicas/entrega.md
+  divergente_defeito:
+    modelo: gpt-4.1-mini
+    prompt:
+      arquivo: agente/prompts/especialista.txt
+      versao: v1
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 160
+    politica: agente/politicas/divergente_defeito.md
+  fraude_vendedor:
+    modelo: gpt-4.1-mini
+    prompt:
+      arquivo: agente/prompts/especialista.txt
+      versao: v1
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 160
+    politica: agente/politicas/fraude_vendedor.md
+  falsificado:
+    modelo: gpt-4.1-mini
+    prompt:
+      arquivo: agente/prompts/especialista.txt
+      versao: v1
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 160
+    politica: agente/politicas/falsificado.md
+  artigo_proibido:
+    modelo: gpt-4.1-mini
+    prompt:
+      arquivo: agente/prompts/especialista.txt
+      versao: v1
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 160
+    politica: agente/politicas/artigo_proibido.md
+  devolucao_ressarcimento:
+    modelo: gpt-4.1-mini
+    prompt:
+      arquivo: agente/prompts/especialista.txt
+      versao: v1
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 160
+    politica: agente/politicas/devolucao_ressarcimento.md
